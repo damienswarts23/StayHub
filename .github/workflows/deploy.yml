@@ -1,0 +1,49 @@
+name: Deploy StayHub to InfinityFree
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stayhub-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Prepare website and private database configuration
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          if not os.environ.get('FTP_PASSWORD') or not os.environ.get('DB_PASSWORD'):
+              raise SystemExit('Set FTP_PASSWORD and DB_PASSWORD in repository Actions secrets first.')
+          import shutil
+          out = Path('deploy-output')
+          out.mkdir()
+          for p in Path('.').iterdir():
+              if p.is_file() and not p.name.startswith('.') and p.suffix.lower() in {'.php', '.html', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.css', '.js'} and p.name not in {'config.example.php', 'config.local.php'}:
+                  shutil.copy2(p, out / p.name)
+          shutil.copytree('images', out / 'images', ignore=shutil.ignore_patterns('Screenshots'))
+          password = os.environ['DB_PASSWORD'].replace(chr(92), chr(92)*2).replace("'", chr(92)+"'")
+          (out/'config.local.php').write_text("<?php\nreturn ['host'=>'sql313.infinityfree.com','port'=>3306,'database'=>'if0_43587862_cput_stays','user'=>'if0_43587862','password'=>'"+password+"'];\n")
+          PY
+      - name: Upload website over encrypted FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ftpupload.net
+          username: if0_43587862
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./deploy-output/
+          server-dir: /htdocs/
+          dangerous-clean-slate: false
