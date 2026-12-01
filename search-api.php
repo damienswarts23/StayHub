@@ -1,8 +1,8 @@
 <?php
-session_start();
+require_once __DIR__ . '/bootstrap.php';
 $mysqli = require __DIR__ . "/database.php";
 
-$q = $_GET['q'] ?? '';
+$q = is_string($_GET['q'] ?? null) ? substr(trim($_GET['q']), 0, 200) : '';
 $results = [];
 
 if (empty($q)) {
@@ -55,3 +55,4 @@ while ($row = $res->fetch_assoc()) {
 
 header('Content-Type: application/json');
 echo json_encode(array_values($accommodations));
+

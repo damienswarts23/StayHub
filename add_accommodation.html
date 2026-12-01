@@ -253,7 +253,7 @@
 
     <nav class="side-nav">
       <a href="admin-panel.php">Dashboard</a>
-      <a class="active" href="add_accommodation.html">Add Accommodation</a>
+      <a class="active" href="add_accommodation.php">Add Accommodation</a>
       <a href="admins-booking.php">Bookings</a>
       <a href="admin-occupants.php">Occupants</a>
       <a href="admins-profile.php">Profile</a>
@@ -274,7 +274,7 @@
         <h2>Accommodation Details</h2>
       </div>
 
-      <form action="add_accommodation.php" method="POST">
+      <form action="add_accommodation.php" method="POST"><?= csrf_field() ?>
 
         <div class="form-section">
 
@@ -370,3 +370,4 @@
 
 </body>
 </html>
+

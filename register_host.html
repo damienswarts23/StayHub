@@ -263,7 +263,7 @@
       <h2>Landlord Registration</h2>
       <p>Create your landlord account to start listing your properties.</p>
 
-      <form action="register.php" method="post" id="register-form" novalidate>
+      <form action="register.php" method="post" id="register-form">
         <input type="hidden" name="role" value="admin">
 
         <div>
@@ -293,7 +293,7 @@
 
         <div class="full">
           <label>Password</label>
-          <input type="password" name="password" required>
+          <input type="password" name="password" minlength="8" maxlength="72" required>
         </div>
 
         <button type="submit">Register as a Landlord</button>

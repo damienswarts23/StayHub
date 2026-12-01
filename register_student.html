@@ -391,7 +391,7 @@
         </p>
       </div>
 
-      <form action="register.php" method="post" id="register-form" novalidate>
+      <form action="register.php" method="post" id="register-form">
         <input type="hidden" name="role" value="student">
 
         <div>
@@ -440,7 +440,7 @@
 
         <div class="full">
           <label for="password">Password</label>
-          <input type="password" id="password" name="password" required />
+          <input type="password" id="password" name="password" minlength="8" maxlength="72" required />
         </div>
 
         <button type="submit">Create Student Account</button>

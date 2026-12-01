@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/bootstrap.php';
+require_role('student');
 
 if (isset($_SESSION["user_id"]) && $_SESSION["role"] === "student") {
     $mysqli = require __DIR__ . "/database.php";
@@ -430,7 +431,7 @@ footer {
                       $startDate > time()
                   ): ?>
                     <form method="post" action="cancel-booking.php" onsubmit="return confirm('Are you sure you want to cancel this booking?');">
-                      <input type="hidden" name="booking_id" value="<?= $b['BookingID'] ?>">
+                      <?= csrf_field() ?><input type="hidden" name="booking_id" value="<?= $b['BookingID'] ?>">
                       <input type="hidden" name="room_id" value="<?= $b['RmNum'] ?>">
                       <button class="cancel-btn" type="submit">Cancel</button>
                     </form>

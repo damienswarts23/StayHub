@@ -177,3 +177,17 @@ Some features are currently experimental or unfinished and will continue to impr
 ### *Luxury Living Starts Here.*
 
 </div>
+## Run locally
+
+1. Start MySQL and Apache in WAMP. Open `http://localhost/StayHub/` (HTML previews and `file://` do not execute PHP).
+2. For a fresh installation, import `schema.sql` with phpMyAdmin. Do not reimport over an existing database. The existing `cput_stays` tables are supported without a migration.
+3. Copy `config.example.php` to `config.local.php` and supply your MySQL credentials. The local config is ignored by Git. Alternatively set `STAYHUB_DB_HOST`, `STAYHUB_DB_PORT`, `STAYHUB_DB_NAME`, `STAYHUB_DB_USER`, and `STAYHUB_DB_PASSWORD`.
+4. Register a host, add accommodation and room inventory, then register a student to request a stay. Hosts approve/reject requests in Bookings; students view or cancel eligible bookings in My Bookings.
+
+PHP 8.1+ with mysqli/mysqlnd and MySQL with InnoDB are required. For development without Apache, run `php -S 127.0.0.1:8085` from this directory.
+
+Room prices are charged per night. Pending and confirmed bookings reserve inventory until rejected or cancelled; inventory is conservative across date ranges. Future date-specific inventory and automatic checkout release are not implemented. Passwords require 8–72 bytes. Host access comes from the registered account role, regardless of email domain.
+
+Online payments require a payment provider and verified webhook integration. The payment page currently provides information only; it never charges a card or records a fabricated successful payment. Bursary funding does not automatically imply payment approval.
+
+Backend validation: PHP syntax checks plus HTTP integration checks cover student/host registration, ordinary-email host login, protected account pages, listing creation, booking totals, sold-out inventory, approval, cancellation, repeated cancellation, CSRF checks, and search. Test records were removed after verification.

@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/bootstrap.php';
+require_role('admin');
 $mysqli = require __DIR__ . "/database.php";
 
 // Ensure admin logged in
@@ -266,7 +267,7 @@ tr:hover td {
 
     <nav class="side-nav">
       <a href="admin-panel.php">Dashboard</a>
-      <a href="add_accommodation.html">Add Accommodation</a>
+      <a href="add_accommodation.php">Add Accommodation</a>
       <a href="admins-booking.php">Bookings</a>
       <a class="active" href="admin-occupants.php">Occupants</a>
       <a href="admins-profile.php">Profile</a>
@@ -357,3 +358,4 @@ tr:hover td {
 
 </body>
 </html>
+

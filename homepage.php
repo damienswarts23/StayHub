@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/bootstrap.php';
 $mysqli = require __DIR__ . "/database.php";
 
 $sql = "SELECT a.AccommodationID, a.Name, a.Address, a.ContactNum, a.Amenities,
@@ -7,7 +7,7 @@ $sql = "SELECT a.AccommodationID, a.Name, a.Address, a.ContactNum, a.Amenities,
         FROM accommodation a
         LEFT JOIN rooms r ON a.AccommodationID = r.AccommodationID
         WHERE r.AvailableRms > 0
-        ORDER BY a.AccommodationID LIMIT 8";
+        ORDER BY a.AccommodationID";
 
 $result = $mysqli->query($sql);
 

@@ -822,6 +822,9 @@
   <script>
     const overlay = document.getElementById("overlay");
     const searchOverlay = document.getElementById("searchOverlay");
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    }
     const searchResults = document.getElementById("searchResults");
     const searchInput = document.getElementById("searchInput");
 
@@ -864,7 +867,7 @@
 
     function loadAccommodations(query) {
       fetch("search-api.php?q=" + encodeURIComponent(query))
-        .then(res => res.json())
+        .then(res => { if (!res.ok) throw new Error("Search unavailable"); return res.json(); })
         .then(data => {
           if (data.length === 0) {
             searchResults.innerHTML = "<p>No accommodations found.</p>";
@@ -876,14 +879,14 @@
 
             return `
               <div>
-                <img src="images/accommodation ${imageNumber}.png" alt="${item.Name}">
-                <h3>${item.Name}</h3>
-                <p>${item.Address}</p>
+                <img src="images/accommodation ${imageNumber}.png" alt="${escapeHtml(item.Name)}">
+                <h3>${escapeHtml(item.Name)}</h3>
+                <p>${escapeHtml(item.Address)}</p>
                 <a href="booking.php?accommodation_id=${item.AccommodationID}">Book</a>
               </div>
             `;
           }).join("");
-        });
+        }).catch(() => { searchResults.textContent = "Unable to load stays. Please try again."; });
     }
 
     searchInput.addEventListener("input", function() {

@@ -1,50 +1,18 @@
 <?php
-session_start();
-$is_invalid = false;
-
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $mysqli = require __DIR__ . "/database.php";
-
-    $email = trim($_POST["email"] ?? "");
-    $password = $_POST["password"] ?? "";
-
-    $domain = substr(strrchr($email, "@"), 1);
-
-    if ($domain === "accoms.ac.za") {
-        $table = "admin";
-        $id_col = "AdminID";
-        $redirect = "admin-panel.php";
-    } else {
-        $table = "student";
-        $id_col = "StudNum";
-        $redirect = "homepage.php";
-    }
-
-    $sql = "SELECT * FROM $table WHERE Email = ?";
-    $stmt = $mysqli->prepare($sql);
-
-    if (!$stmt) {
-        die("Prepare failed: " . $mysqli->error);
-    }
-
-    $stmt->bind_param("s", $email);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $user = $result->fetch_assoc();
-    $stmt->close();
-
-    if ($user && password_verify($password, $user["Password"])) {
-        session_regenerate_id(true);
-        $_SESSION["user_id"] = $user[$id_col];
-        $_SESSION["role"] = $table;
-
-        header("Location: $redirect");
-        exit;
-    }
-
-    $is_invalid = true;
-}
-?>
+require __DIR__.'/bootstrap.php';
+$is_invalid=false;
+if ($_SERVER['REQUEST_METHOD']==='POST') {
+ check_post(); $mysqli=require __DIR__.'/database.php';
+ $email=is_string($_POST['email']??null)?strtolower(trim($_POST['email'])):''; $password=$_POST['password']??'';
+ foreach (['student'=>'StudNum','admin'=>'AdminID'] as $table=>$column) {
+  $stmt=$mysqli->prepare("SELECT * FROM $table WHERE Email=?"); $stmt->bind_param('s',$email); $stmt->execute(); $user=$stmt->get_result()->fetch_assoc();
+  if ($user && is_string($password) && password_verify($password,$user['Password'])) {
+   session_regenerate_id(true); $_SESSION['user_id']=$user[$column]; $_SESSION['role']=$table; unset($_SESSION['csrf']);
+   header('Location: '.($table==='admin'?'admin-panel.php':'homepage.php')); exit;
+  }
+ }
+ $is_invalid=true;
+}?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -401,7 +369,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <em class="error">Invalid login. Please check your email and password.</em>
           <?php endif; ?>
 
-          <form method="post">
+          <form method="post"><?= csrf_field() ?>
             <label for="email">Email</label>
             <input
               type="email"

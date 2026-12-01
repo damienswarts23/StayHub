@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/bootstrap.php';
+require_role('admin');
 $mysqli = require __DIR__ . "/database.php";
 
 // Ensure only admins can view
@@ -302,7 +303,7 @@ tr:hover td {
 
     <nav class="side-nav">
       <a href="admin-panel.php">Dashboard</a>
-      <a href="add_accommodation.html">Add Accommodation</a>
+      <a href="add_accommodation.php">Add Accommodation</a>
       <a class="active" href="admins-booking.php">Bookings</a>
       <a href="admin-occupants.php">Occupants</a>
       <a href="admins-profile.php">Profile</a>
@@ -381,13 +382,13 @@ tr:hover td {
 
                     <div class="action-forms">
                       <form action="update-booking-status.php" method="post">
-                        <input type="hidden" name="booking_id" value="<?= $b['BookingID'] ?>">
+                        <?= csrf_field() ?><input type="hidden" name="booking_id" value="<?= $b['BookingID'] ?>">
                         <input type="hidden" name="action" value="approve">
                         <button class="approve-btn" type="submit">Approve</button>
                       </form>
 
                       <form action="update-booking-status.php" method="post">
-                        <input type="hidden" name="booking_id" value="<?= $b['BookingID'] ?>">
+                        <?= csrf_field() ?><input type="hidden" name="booking_id" value="<?= $b['BookingID'] ?>">
                         <input type="hidden" name="action" value="reject">
                         <button class="reject-btn" type="submit">Reject</button>
                       </form>
@@ -419,3 +420,4 @@ tr:hover td {
 
 </body>
 </html>
+

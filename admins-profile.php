@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/bootstrap.php';
+require_role('admin');
 $mysqli = require __DIR__ . "/database.php";
 
 // Ensure admin is logged in
@@ -289,7 +290,7 @@ body {
 
     <nav class="side-nav">
       <a href="admin-panel.php">Dashboard</a>
-      <a href="add_accommodation.html">Add Accommodation</a>
+      <a href="add_accommodation.php">Add Accommodation</a>
       <a href="admins-booking.php">Bookings</a>
       <a href="admin-occupants.php">Occupants</a>
       <a class="active" href="admins-profile.php">Profile</a>
@@ -356,7 +357,7 @@ body {
           </div>
         <?php else: ?>
           <div class="empty-box">
-            <p>No accommodations registered yet. <a href="add_accommodation.html">Add one here</a>.</p>
+            <p>No accommodations registered yet. <a href="add_accommodation.php">Add one here</a>.</p>
           </div>
         <?php endif; ?>
       </div>
@@ -369,3 +370,4 @@ body {
 
 </body>
 </html>
+

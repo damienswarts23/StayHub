@@ -1035,7 +1035,10 @@
   </main>
   <script>
   const findAccommodationBtn = document.getElementById("findAccommodationBtn");
-  const searchResults = document.getElementById("searchResults");
+  function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    }
+    const searchResults = document.getElementById("searchResults");
   const roomTypeSelect = document.getElementById("roomType");
 
   findAccommodationBtn.addEventListener("click", async function () {
@@ -1070,7 +1073,7 @@
           accommodation.Rooms.forEach(room => {
             roomsHtml += `
               <li>
-                <strong>${room.RmType}</strong> - R${room.Price} - ${room.Available} available
+                <strong>${escapeHtml(room.RmType)}</strong> - R${room.Price} - ${room.Available} available
               </li>
             `;
           });
@@ -1081,12 +1084,12 @@
 
         html += `
           <div class="result-card">
-            <h3>${accommodation.Name}</h3>
-            <p><strong>Address:</strong> ${accommodation.Address ?? "N/A"}</p>
-            <p><strong>Contact:</strong> ${accommodation.ContactNum ?? "N/A"}</p>
-            <p><strong>Amenities:</strong> ${accommodation.Amenities ?? "N/A"}</p>
+            <h3>${escapeHtml(accommodation.Name)}</h3>
+            <p><strong>Address:</strong> ${escapeHtml(accommodation.Address ?? "N/A")}</p>
+            <p><strong>Contact:</strong> ${escapeHtml(accommodation.ContactNum ?? "N/A")}</p>
+            <p><strong>Amenities:</strong> ${escapeHtml(accommodation.Amenities ?? "N/A")}</p>
             ${roomsHtml}
-            <a class="result-btn" href="login.php?accommodation_id=${accommodation.AccommodationID}">
+            <a class="result-btn" href="booking.php?accommodation_id=${accommodation.AccommodationID}">
               Book Now
             </a>
           </div>

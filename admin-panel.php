@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/bootstrap.php';
+require_role('admin');
 
 if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
     die("Unauthorized access.");
@@ -360,7 +361,7 @@ footer {
 
     <nav class="side-nav">
       <a class="active" href="admin-dashboard.php">Dashboard</a>
-      <a href="add_accommodation.html">Add Accommodation</a>
+      <a href="add_accommodation.php">Add Accommodation</a>
       <a href="admins-booking.php">Applications</a>
       <a href="admin-occupants.php">Occupants</a>
       <a href="admins-profile.php">Profile</a>
@@ -377,7 +378,7 @@ footer {
       </div>
 
       <div class="top-actions">
-        <a href="add_accommodation.html">+ Add Accommodation</a>
+        <a href="add_accommodation.php">+ Add Accommodation</a>
       </div>
     </section>
 
@@ -410,7 +411,7 @@ footer {
         </div>
 
         <div class="action-list">
-          <a class="action-card" href="add_accommodation.html">
+          <a class="action-card" href="add_accommodation.php">
             <div>
               <h3>Add Accommodation</h3>
               <p>Create and register a new property listing.</p>
@@ -467,3 +468,4 @@ footer {
 
 </body>
 </html>
+

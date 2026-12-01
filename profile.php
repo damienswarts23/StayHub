@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/bootstrap.php';
+require_role('student');
 
 if (isset($_SESSION["user_id"]) && $_SESSION["role"] === "student") {
     $mysqli = require __DIR__ . "/database.php";
