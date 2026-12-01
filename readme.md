@@ -1,193 +1,150 @@
 <div align="center">
 
-# 🌌 STAYHUB
+# STAYHUB
 
-### *Find Your Stay, Feel At Home.*
+### Find your stay, feel at home.
 
-<img width="100%" alt="STAYHUB Preview" src="./images/Screenshots/homescreen.png"/>
+A full-stack accommodation booking demo connecting students and guests with accommodation providers.
 
-<br>
+[**Explore the live demo**](https://stayhub.infinityfreeapp.com/index.html)
 
-![Status](https://img.shields.io/badge/STATUS-IN%20DEVELOPMENT-111827?style=for-the-badge&labelColor=0f172a&color=f4a261)
+![Status](https://img.shields.io/badge/STATUS-LIVE%20DEMO-111827?style=for-the-badge&labelColor=0f172a&color=f4a261)
 ![Backend](https://img.shields.io/badge/BACKEND-PHP%20%7C%20MYSQL-111827?style=for-the-badge&labelColor=0f172a&color=f4a261)
 ![Frontend](https://img.shields.io/badge/FRONTEND-HTML%20%7C%20CSS%20%7C%20JS-111827?style=for-the-badge&labelColor=0f172a&color=f4a261)
 
-<br>
+[![Deployment](https://github.com/damienswarts23/StayHub/actions/workflows/deploy.yml/badge.svg)](https://github.com/damienswarts23/StayHub/actions/workflows/deploy.yml)
 
-### ✨ Luxury • Comfort • Trusted Stays
+<img width="100%" alt="StayHub landing page" src="./images/Screenshots/landing.png"/>
 
 </div>
 
----
+## About
 
-# 🌙 About STAYHUB
+StayHub started as a student accommodation platform and explores the complete interaction between accommodation seekers and landlords: from discovering a stay and creating an account to managing room inventory and responding to booking requests.
 
-STAYHUB is a modern accommodation platform designed to help travelers, students, couples, families, and solo guests discover premium places to stay with ease.
+The project combines a cinematic, luxury-inspired interface with a PHP backend, relational database and automated deployment pipeline.
 
-The platform focuses heavily on:
-- Modern luxury-inspired UI
-- Glassmorphism aesthetics
-- Smooth user experience
-- Beautiful accommodation discovery
-- Seamless booking flow
-- Responsive design
-- Real-world backend integration
+## Features
 
-The goal behind STAYHUB is to create a platform that feels cinematic, modern, premium, and comfortable while still remaining functional and user-friendly.
+| Student / guest | Landlord / host |
+| --- | --- |
+| Register and sign in | Register and sign in |
+| Browse and search accommodation | Create accommodation listings |
+| View room types, prices and availability | Manage room types and inventory |
+| Request a booking | Review, approve or reject booking requests |
+| View and cancel eligible bookings | View confirmed occupants |
+| View profile and payment history | View host dashboard and profile |
 
----
+### Backend
 
-# 🛠️ Current Features
+- Password hashing, session authentication and role-based access checks.
+- Prepared SQL statements and server-side input validation.
+- CSRF protection on protected state-changing forms.
+- Transactional booking and room inventory updates.
+- Relational MySQL schema with six core tables: admin, student, accommodation, rooms, booking and payment.
 
-## ✔️ Completed
-- Luxury-inspired landing page
-- Responsive navigation bar
-- Login & registration pages
-- Accommodation display system
-- Search functionality
-- Dynamic accommodation cards
-- MySQL database integration
-- PHP backend structure
-- Smooth glassmorphism UI
-- Pop-up/modal interactions
-- Booking flow foundation
+## Preview
 
----
+<img width="100%" alt="StayHub accommodation browsing interface" src="./images/Screenshots/homescreen.png"/>
 
-# 🚧 Still In Development
+## Tech stack
 
-- Full booking system
-- Payment integration
-- User dashboard
-- Admin dashboard
-- Landlord management system
-- Reviews & ratings
-- Favorites/wishlist
-- Messaging system
-- Advanced filtering
-- Mobile responsiveness improvements
-- Security improvements
-- Email notifications
+| Layer | Technology |
+| --- | --- |
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | PHP 8.1+, MySQLi |
+| Database | MySQL, InnoDB |
+| Hosting | InfinityFree |
+| Deployment | GitHub Actions, FTPS |
+| Local development | VS Code, WAMP, phpMyAdmin |
 
----
+## Project structure
 
-# 🎨 Design Philosophy
-
-STAYHUB was designed around:
-- Dark cinematic interfaces
-- Soft blur/glass effects
-- Warm premium accent colors
-- Smooth rounded layouts
-- Minimal clutter
-- Luxury travel aesthetics
-
-The interface aims to create a modern premium experience rather than a traditional booking website.
-
----
-
-# ⚡ Technologies Used
-
-## Frontend
-- HTML5
-- CSS3
-- JavaScript
-
-## Backend
-- PHP
-- MySQL
-
-## Development Tools
-- VS Code
-- WAMP Server
-- phpMyAdmin
-
----
-
-# 📂 Project Structure
-
-```bash
-STAYHUB/
-│
-├── css/
-├── js/
+```text
+StayHub/
+├── .github/workflows/deploy.yml
 ├── images/
-├── php/
-├── database/
-│
+├── index.html
 ├── homepage.html
 ├── homepage.php
 ├── login.php
+├── logout.php
 ├── register.php
-└── README.md
+├── register_student.html
+├── register_host.html
+├── profile.php
+├── admin-panel.php
+├── add_accommodation.php
+├── booking.php
+├── booking-action.php
+├── booking-summary.php
+├── payment.php
+├── payment-summary.php
+├── search-api.php
+├── bootstrap.php
+├── database.php
+├── config.example.php
+├── schema.sql
+└── readme.md
 ```
 
----
+Selected files shown; additional views, handlers and image assets are included in the repository.
 
-# 🔍 Features Overview
+## Run locally
 
-### 🏠 Accommodation Discovery
-Users can explore beautiful verified accommodations with modern card layouts and smooth interactions.
+**Requirements:** PHP 8.1+ with MySQLi and mysqlnd, and a MySQL database using InnoDB.
 
-### 🔐 Authentication System
-Secure login and registration system for users and landlords.
+1. Clone the repository:
 
-### 🌃 Modern UI/UX
-Luxury glassmorphism styling with cinematic visuals and smooth spacing.
+   ```bash
+   git clone https://github.com/damienswarts23/StayHub.git
+   ```
 
-### 🧭 Search Functionality
-Search accommodations and explore available stays easily.
+2. For WAMP, place the project in the web root and start Apache and MySQL.
+3. For a fresh database, import `schema.sql` using phpMyAdmin. Ensure InnoDB is the default storage engine so the foreign keys and transactions are supported. Do not reimport the schema over an existing installation.
+4. Copy `config.example.php` to `config.local.php` and supply your local database credentials. This private configuration file is ignored by Git.
+5. Open `http://localhost/StayHub/` if the project is in WAMP's StayHub directory.
 
----
+Alternatively, start PHP's development server from the project directory while MySQL is running:
 
-# 📸 Preview
+```bash
+php -S 127.0.0.1:8085
+```
 
-## Landing Page
+Then visit `http://127.0.0.1:8085/`.
 
-<img width="70%" alt="STAYHUB Landing Page" src="./images/Screenshots/landing.png"/>
+To try the booking flow, register a host, create a listing with rooms, then register a student and request a stay.
 
----
+## Live deployment
 
-# 👨‍💻 Developer
+The public demo is hosted on InfinityFree with an online MySQL database. GitHub Actions automatically deploys application files when changes are pushed to `main`.
 
-## Damien Swarts
+```text
+VS Code → GitHub → GitHub Actions → InfinityFree
+```
 
-ICT Applications Development Student
+The deployment workflow generates the server database configuration using encrypted repository secrets. Local credentials and SQL scripts are not included in the deployment package.
 
-Focused on:
-- Software Development
-- UI/UX Design
-- Backend Systems
-- Real-world Projects
-- Modern Web Experiences
+WAMP is only needed for local development, not for accessing the live website.
 
----
+## Project status
 
-# ⚠️ Disclaimer
+StayHub is a live portfolio demo under active development, not a production booking service. Use fictional details when testing registration.
 
-This project is still actively being developed and is not yet complete.
+- Online payment processing is not connected to a payment provider. The payment page provides information only and does not charge cards.
+- Room prices are calculated per night. Pending and confirmed bookings reserve inventory; date-specific inventory and automatic checkout release are not yet implemented.
+- Reviews, messaging, notifications and further security and usability improvements remain future work.
 
-Some features are currently experimental or unfinished and will continue to improve over time.
+The backend development work includes reported PHP syntax and HTTP integration checks for authentication, listing creation, search, booking and booking actions. These checks do not constitute a production security audit.
 
----
+## Developer
+
+**Damien Swarts** · Software developer
+
+[GitHub profile](https://github.com/damienswarts23)
 
 <div align="center">
 
-# 🌌 STAYHUB
-
-### *Luxury Living Starts Here.*
+*Luxury living starts here.*
 
 </div>
-## Run locally
-
-1. Start MySQL and Apache in WAMP. Open `http://localhost/StayHub/` (HTML previews and `file://` do not execute PHP).
-2. For a fresh installation, import `schema.sql` with phpMyAdmin. Do not reimport over an existing database. The existing `cput_stays` tables are supported without a migration.
-3. Copy `config.example.php` to `config.local.php` and supply your MySQL credentials. The local config is ignored by Git. Alternatively set `STAYHUB_DB_HOST`, `STAYHUB_DB_PORT`, `STAYHUB_DB_NAME`, `STAYHUB_DB_USER`, and `STAYHUB_DB_PASSWORD`.
-4. Register a host, add accommodation and room inventory, then register a student to request a stay. Hosts approve/reject requests in Bookings; students view or cancel eligible bookings in My Bookings.
-
-PHP 8.1+ with mysqli/mysqlnd and MySQL with InnoDB are required. For development without Apache, run `php -S 127.0.0.1:8085` from this directory.
-
-Room prices are charged per night. Pending and confirmed bookings reserve inventory until rejected or cancelled; inventory is conservative across date ranges. Future date-specific inventory and automatic checkout release are not implemented. Passwords require 8�72 bytes. Host access comes from the registered account role, regardless of email domain.
-
-Online payments require a payment provider and verified webhook integration. The payment page currently provides information only; it never charges a card or records a fabricated successful payment. Bursary funding does not automatically imply payment approval.
-
-Backend validation: PHP syntax checks plus HTTP integration checks cover student/host registration, ordinary-email host login, protected account pages, listing creation, booking totals, sold-out inventory, approval, cancellation, repeated cancellation, CSRF checks, and search. Test records were removed after verification.
