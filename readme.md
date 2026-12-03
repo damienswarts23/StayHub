@@ -6,7 +6,7 @@
 
 A full-stack accommodation booking demo connecting students and guests with accommodation providers.
 
-[**Explore the live demo**](https://stayhub.infinityfreeapp.com/index.html)
+[**Explore the live demo**](https://stayhub.infinityfreeapp.com/) · [**Developer portfolio**](https://damien-swarts.pages.dev/)
 
 ![Status](https://img.shields.io/badge/STATUS-LIVE%20DEMO-111827?style=for-the-badge&labelColor=0f172a&color=f4a261)
 ![Backend](https://img.shields.io/badge/BACKEND-PHP%20%7C%20MYSQL-111827?style=for-the-badge&labelColor=0f172a&color=f4a261)
@@ -141,7 +141,7 @@ The backend development work includes reported PHP syntax and HTTP integration c
 
 **Damien Swarts** · Software developer
 
-[GitHub profile](https://github.com/damienswarts23)
+[Developer portfolio](https://damien-swarts.pages.dev/) · [GitHub profile](https://github.com/damienswarts23)
 
 <div align="center">
 

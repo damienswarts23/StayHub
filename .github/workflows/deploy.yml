@@ -33,6 +33,8 @@ jobs:
           for p in Path('.').iterdir():
               if p.is_file() and not p.name.startswith('.') and p.suffix.lower() in {'.php', '.html', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.css', '.js'} and p.name not in {'config.example.php', 'config.local.php'}:
                   shutil.copy2(p, out / p.name)
+          for filename in ('robots.txt', 'sitemap.xml'):
+              shutil.copy2(filename, out / filename)
           shutil.copytree('images', out / 'images', ignore=shutil.ignore_patterns('Screenshots'))
           password = os.environ['DB_PASSWORD'].replace(chr(92), chr(92)*2).replace("'", chr(92)+"'")
           (out/'config.local.php').write_text("<?php\nreturn ['host'=>'sql313.infinityfree.com','port'=>3306,'database'=>'if0_43587862_cput_stays','user'=>'if0_43587862','password'=>'"+password+"'];\n")

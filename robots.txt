@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /admin-
+Disallow: /admins-
+Disallow: /profile.php
+Disallow: /booking-action.php
+Disallow: /cancel-booking.php
+Disallow: /update-booking-status.php
+Disallow: /payment.php
+Disallow: /search-api.php
+Disallow: /config.local.php
+
+Sitemap: https://stayhub.infinityfreeapp.com/sitemap.xml
