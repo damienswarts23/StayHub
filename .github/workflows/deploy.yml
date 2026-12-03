@@ -33,7 +33,7 @@ jobs:
           for p in Path('.').iterdir():
               if p.is_file() and not p.name.startswith('.') and p.suffix.lower() in {'.php', '.html', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.css', '.js'} and p.name not in {'config.example.php', 'config.local.php'}:
                   shutil.copy2(p, out / p.name)
-          for filename in ('robots.txt', 'sitemap.xml'):
+          for filename in ('robots.txt', 'sitemap.xml', '356b2707d6d14ddc9335e7995474594f.txt'):
               shutil.copy2(filename, out / filename)
           shutil.copytree('images', out / 'images', ignore=shutil.ignore_patterns('Screenshots'))
           password = os.environ['DB_PASSWORD'].replace(chr(92), chr(92)*2).replace("'", chr(92)+"'")
@@ -49,3 +49,17 @@ jobs:
           local-dir: ./deploy-output/
           server-dir: /htdocs/
           dangerous-clean-slate: false
+      - name: Notify IndexNow after successful deployment
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: 356b2707d6d14ddc9335e7995474594f
+          SITE: https://stayhub.infinityfreeapp.com
+        run: |
+          set -euo pipefail
+          payload="$(jq -n --arg key "$INDEXNOW_KEY" --arg site "$SITE" '{host: "stayhub.infinityfreeapp.com", key: $key, keyLocation: ($site + "/" + $key + ".txt"), urlList: [($site + "/")]}')"
+          status="$(curl --silent --show-error --max-time 25 --output /tmp/indexnow-response --write-out '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data "$payload" https://api.indexnow.org/indexnow)"
+          case "$status" in
+            200) echo "IndexNow accepted the homepage URL." ;;
+            202) echo "IndexNow received the homepage URL; key validation pending." ;;
+            *) echo "::warning::IndexNow returned HTTP $status; deployment itself succeeded."; cat /tmp/indexnow-response; exit 1 ;;
+          esac
